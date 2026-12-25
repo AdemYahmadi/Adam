@@ -676,6 +676,21 @@
           rgba(8, 10, 13, 0) 70%
         );
       }
+      /* Solid only in the corner behind the text, so that no graph lines
+         cross it and the rest of the screenshot stays visible. */
+      .sl-slide[data-repo="CodeKnot"] .sl-media::after {
+        --fade: linear-gradient(to top, #000 205px, transparent 270px);
+        background: linear-gradient(
+          to right,
+          rgb(8, 10, 13) 430px,
+          rgba(8, 10, 13, 0) 600px
+        );
+        -webkit-mask-image: var(--fade);
+        mask-image: var(--fade);
+      }
+      .sl-slide[data-repo="CodeKnot"] .sl-desc {
+        text-wrap: balance;
+      }
       .sl-caption {
         position: absolute;
         left: 0;
@@ -1145,7 +1160,68 @@
                     class="sl-slide"
                     role="group"
                     aria-roledescription="slide"
-                    aria-label="1 of 3: InfraLens"
+                    aria-label="1 of 4: CodeKnot"
+                    data-repo="CodeKnot"
+                  >
+                    <div class="sl-media">
+                      <img
+                        src="assets/codeknot/compare.png"
+                        alt="CodeKnot comparing two branches of a project as a graph"
+                      />
+                    </div>
+                    <div class="sl-caption">
+                      <h3 class="sl-title">CodeKnot</h3>
+                      <p class="sl-desc">
+                        macOS app that shows the files of a project and their
+                        dependencies as an interactive graph.
+                      </p>
+                      <div class="sl-links">
+                        <a
+                          class="sl-icon"
+                          href="https://github.com/AdemYahmadi/CodeKnot"
+                          target="_blank"
+                          rel="noopener"
+                          aria-label="CodeKnot source code on GitHub"
+                          title="Source code"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="currentColor"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"
+                            />
+                          </svg>
+                        </a>
+                        <a
+                          class="sl-icon"
+                          href="codeknot.html"
+                          aria-label="CodeKnot project page"
+                          title="Project page"
+                        >
+                          <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"
+                            aria-hidden="true"
+                          >
+                            <path
+                              d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"
+                            />
+                          </svg>
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                  <article
+                    class="sl-slide"
+                    role="group"
+                    aria-roledescription="slide"
+                    aria-label="2 of 4: InfraLens"
                     data-repo="InfraLens"
                   >
                     <div class="sl-media">
@@ -1206,7 +1282,7 @@
                     class="sl-slide"
                     role="group"
                     aria-roledescription="slide"
-                    aria-label="2 of 3: Vertex"
+                    aria-label="3 of 4: Vertex"
                     data-repo="vertex"
                   >
                     <div class="sl-media">
@@ -1270,7 +1346,7 @@
                     class="sl-slide"
                     role="group"
                     aria-roledescription="slide"
-                    aria-label="3 of 3: mdtopdf"
+                    aria-label="4 of 4: mdtopdf"
                     data-repo="mdtopdf"
                   >
                     <div class="sl-media">
@@ -1334,6 +1410,12 @@
               </div>
               <div class="sl-controls">
                 <div class="sl-dots" role="tablist" aria-label="Choose project">
+                  <button
+                    class="sl-dot"
+                    type="button"
+                    role="tab"
+                    aria-label="CodeKnot"
+                  ></button>
                   <button
                     class="sl-dot"
                     type="button"
